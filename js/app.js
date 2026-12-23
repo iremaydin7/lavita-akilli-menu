@@ -1,0 +1,223 @@
+function uygunTarifleriGetir(tarifListesi, profil) {
+    return tarifListesi.filter(tarif => {
+        const alerjenVar = tarif.alerjenler.some(a => profil.alerjiler.includes(a));
+        if (alerjenVar) return false;
+
+        if (profil.diyet.length > 0) {
+            const diyetUygun = profil.diyet.every(d => tarif.diyet.includes(d));
+            if (!diyetUygun) return false; }
+        return true;
+    });
+}
+
+function rastgeleSec(liste) {
+    if (liste.length === 0) return null;
+    return liste[Math.floor(Math.random() * liste.length)];
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. SAYFA index.html
+    const profilForm = document.getElementById("profilForm");
+    if (profilForm) {
+        const profil = profilGetir();
+
+        document.querySelectorAll('input[name="alerji"]').forEach(cb => {
+            cb.checked = profil.alerjiler.includes(cb.value);
+        });
+        document.querySelectorAll('input[name="diyet"]').forEach(cb => {
+            cb.checked = profil.diyet.includes(cb.value);
+        });
+
+        profilForm.addEventListener("submit", async e => {
+            e.preventDefault();
+            const alerjiler = Array.from(document.querySelectorAll('input[name="alerji"]:checked')).map(c => c.value);
+            const diyet = Array.from(document.querySelectorAll('input[name="diyet"]:checked')).map(c => c.value);
+
+            profilKaydet({ alerjiler, diyet });
+            try {
+                await fetch("/api/profil", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ alerjiler, diyet })
+                });
+            } catch (hata) {
+                console.warn("Sunucu kaydı yapılamadı, yerel kayıt kullanılıyor.");
+            }
+
+            document.getElementById("kayitMesaji").textContent = "La'Vita mutfak profiliniz başarıyla kaydedildi!";
+        });
+    }
+
+    // 2. SAYFA  menugen.html
+    const haftalikBtn = document.getElementById("haftalikOlusturBtn");
+    const menuAlani = document.getElementById("haftalikMenuAlani");
+
+    function haftalikPlanCiz(plan) {
+        if (!menuAlani) return;
+        if (!plan || plan.length === 0) {
+            menuAlani.innerHTML = "<p style='text-align:center; color:#5c4033;'>Henüz haftalık menü oluşturulmadı. Yukarıdaki butona tıklayarak planınızı oluşturabilirsiniz.</p>";
+            return;
+        }
+
+        const ogunKutusu = (baslik, tarif) => `
+      <div class="kart" style="background-color:#ffffff;">
+        <strong style="color:#422a22;">${baslik}</strong>
+        ${tarif && tarif.gorsel ? `<img src="${tarif.gorsel}" alt="${tarif.ad}" class="menu-gorsel" onerror="this.style.display='none'">` : ""}
+        <p style="margin-top:6px; font-weight:600;">${tarif ? tarif.ad : "Uygun tarif yok"}</p>
+        <small style="color:#8c5828;">${tarif ? tarif.kalori + " kcal" : ""}</small>
+      </div>
+    `;
+
+        menuAlani.innerHTML = plan.map(gun => `
+      <div class="kart">
+        <h3>${gun.gun}</h3>
+        <div class="grid-3" style="margin-top: 0.8rem;">
+          ${ogunKutusu("Kahvaltı", gun.kahvalti)}
+          ${ogunKutusu("Öğle", gun.ogle)}
+          ${ogunKutusu("Akşam", gun.aksam)}
+        </div>
+      </div>
+    `).join("");
+    }
+
+    if (menuAlani) {
+        haftalikPlanCiz(planGetir());
+    }
+
+    if (haftalikBtn) {
+        haftalikBtn.addEventListener("click", () => {
+            const profil = profilGetir();
+            const uygunlar = uygunTarifleriGetir(tarifler, profil);
+
+            const kahvaltilar = uygunlar.filter(t => t.ogun === "kahvalti");
+            const ogleler = uygunlar.filter(t => t.ogun === "ogle");
+            const aksamlar = uygunlar.filter(t => t.ogun === "aksam");
+
+            const gunler = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+            const yeniPlan = gunler.map(gun => ({
+                gun,
+                kahvalti: rastgeleSec(kahvaltilar),
+                ogle: rastgeleSec(ogleler),
+                aksam: rastgeleSec(aksamlar)
+            }));
+
+            planKaydet(yeniPlan);
+            haftalikPlanCiz(yeniPlan);
+        });
+    }
+    // 3. SAYFA Elimdekiler pantry.html
+    const tarifBulBtn = document.getElementById("tarifBulBtn");
+    const pantrySonuc = document.getElementById("pantrySonucAlani");
+
+    if (tarifBulBtn && pantrySonuc) {
+        tarifBulBtn.addEventListener("click", () => {
+            const secilenler = Array.from(document.querySelectorAll('input[name="malzeme"]:checked')).map(c => c.value.toLowerCase());
+
+            if (secilenler.length === 0) {
+                pantrySonuc.innerHTML = "<p style='text-align:center; color:#5c4033;'>Lütfen en az bir malzeme seçin.</p>";
+                return;
+            }
+
+            const eslesenler = tarifler.filter(tarif =>
+                tarif.malzemeler.some(m => secilenler.some(s => m.ad.toLowerCase().includes(s)))
+            );
+
+            if (eslesenler.length === 0) {
+                pantrySonuc.innerHTML = "<p style='text-align:center; color:#5c4033;'>Seçilen malzemelerle eşleşen tarif bulunamadı.</p>";
+                return;
+            }
+
+            pantrySonuc.innerHTML = eslesenler.map(t => `
+        <div class="kart">
+          <h3>${t.ad}</h3>
+          <p><strong>Süre:</strong> ${t.sure} dk | <strong>Kalori:</strong> ${t.kalori} kcal</p>
+          <p><strong>Malzemeler:</strong> ${t.malzemeler.map(m => m.ad).join(", ")}</p>
+        </div>
+      `).join("");
+        });
+    }
+
+    // 4. SAYFA Tarifler ve Porsiyon Hesaplama recipes.html
+    const porsiyonSec = document.getElementById("porsiyonSec");
+    const tarifListesiAlani = document.getElementById("tarifListesiAlani");
+    const kategoriBtnler = document.querySelectorAll(".kategori-btn");
+    let aktifKategori = "tumu";
+
+    function tarifleriCiz(kisiSayisi, kategori = "tumu") {
+        if (!tarifListesiAlani) return;
+        const suzulenler = kategori === "tumu"
+            ? tarifler
+            : tarifler.filter(t => t.ogun === kategori);
+
+        tarifListesiAlani.className = "tarif-grid";
+        tarifListesiAlani.innerHTML = suzulenler.map(t => `
+      <div class="tarif-kart">
+        <img 
+          src="${t.gorsel || ''}" 
+          alt="${t.ad}" 
+          class="tarif-gorsel"
+          onerror="this.style.display='none'"
+        >
+        <div class="tarif-icerik">
+          <div class="tarif-ust">
+            <h3>${t.ad}</h3>
+            <span class="rozet">${t.kalori} kcal • ${t.sure} dk</span>
+          </div>
+          <p style="color: #4a3b32; margin-bottom: 0.6rem; font-size: 0.92rem;">${t.yapilis}</p>
+          <ul style="margin-left: 1.2rem; font-size: 0.9rem; font-family: 'Segoe UI', sans-serif;">
+            ${t.malzemeler.map(m => `<li>${m.ad}: ${Number((m.miktar * kisiSayisi).toFixed(1))} ${m.birim}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    `).join("");
+    }
+
+    if (tarifListesiAlani && porsiyonSec) {
+        tarifleriCiz(Number(porsiyonSec.value), aktifKategori);
+
+        porsiyonSec.addEventListener("change", () => {
+            tarifleriCiz(Number(porsiyonSec.value), aktifKategori);
+        });
+
+        kategoriBtnler.forEach(btn => {
+            btn.addEventListener("click", () => {
+                kategoriBtnler.forEach(b => b.classList.remove("aktif"));
+                btn.classList.add("aktif");
+                aktifKategori = btn.dataset.kategori;
+                tarifleriCiz(Number(porsiyonSec.value), aktifKategori);
+            });
+        });
+    }
+
+    // 5. SAYFA shop.html
+    const alisverisAlani = document.getElementById("alisverisListesiAlani");
+    if (alisverisAlani) {
+        const plan = planGetir();
+        if (!plan) {
+            alisverisAlani.innerHTML = "<p style='text-align:center; color:#5c4033;'>Alışveriş listesi için önce <strong>Menü Oluştur</strong> sayfasından haftalık plan üretmelisiniz.</p>";
+            return;
+        }
+
+        const toplamlar = {};
+        plan.forEach(gun => {
+            [gun.kahvalti, gun.ogle, gun.aksam].forEach(tarif => {
+                if (!tarif) return;
+                tarif.malzemeler.forEach(m => {
+                    const anahtar = `${m.ad} (${m.birim})`;
+                    toplamlar[anahtar] = (toplamlar[anahtar] || 0) + m.miktar;
+                });
+            });
+        });
+
+        const ul = document.createElement("ul");
+        ul.className = "alisveris-liste";
+
+        Object.entries(toplamlar).forEach(([malzeme, miktar]) => {
+            const li = document.createElement("li");
+            li.textContent = `${malzeme}: ${Number(miktar.toFixed(1))}`;
+            li.addEventListener("click", () => li.classList.toggle("alindi"));
+            ul.appendChild(li);
+        });
+alisverisAlani.appendChild(ul);
+    }
+});

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La'Vita | Menü Oluştur</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gravitas+One&display=block">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.jpg" class="logo-img" alt="La'Vita Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Mutfak Profili</a></li>
+                <li><a href="menugen.html" class="active">Menü Oluştur</a></li>
+                <li><a href="pantry.html">Elimdekiler</a></li>
+                <li><a href="recipes.html">Tarifler</a></li>
+                <li><a href="shop.html">Alışveriş Listesi</a></li>
+            </ul>
+                <a href="login.html" class="login-btn-only-icon"><img src="images/login.jpg" alt="Giriş" class="login-icon"></a>
+        </nav>
+    </header>
+
+    <section class="lavita-hero">
+        <div class="hero-icerik">
+            <span class="ust-etiket">KİŞİSEL MENÜ PLANLAYICI</span>
+            <h1 class="buyuk-baslik">La'Vita</h1>
+            <p class="alt-aciklama">Mutfak profilinize ve tercihlerinize en uygun haftalık yemek planını tek tıkla
+                oluşturun.</p>
+        </div>
+    </section>
+
+   
+    <main class="ana-kapsayici">
+        <div class="container">
+            <h2 class="bolum-baslik">Kişisel Menü Oluştur</h2>
+
+            <div class="buton-merkez">
+                <button id="haftalikOlusturBtn" class="btn">Haftalık Menü Oluştur</button>
+            </div>
+
+            <section id="haftalikMenuAlani" style="margin-top: 2rem;"></section>
+        </div>
+    </main>
+
+    <section class="alt-galeri">
+        <h2 class="bolum-baslik">La'Vita Mutfağından Seçkiler</h2>
+        <div class="galeri-grid">
+            <div class="galeri-kutu">
+                <img src="images/yemek4.jpg" alt="Özel Lezzet 1">
+            </div>
+            <div class="galeri-kutu">
+                <img src="images/yemek5.jpg" alt="Özel Lezzet 2">
+            </div>
+            <div class="galeri-kutu">
+                <img src="images/yemek6.jpg" alt="Özel Lezzet 3">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>HAFTALIK MENÜNÜZÜ BİZ OLUŞTURALIM — LA'VİTA</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

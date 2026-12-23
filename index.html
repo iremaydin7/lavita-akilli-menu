@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La'Vita | Mutfak Profili</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gravitas+One&display=block">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.jpg" class="logo-img" alt="La'Vita Logo">    
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Mutfak Profili</a></li>
+                <li><a href="menugen.html">Menü Oluştur</a></li>
+                <li><a href="pantry.html">Elimdekiler</a></li>
+                <li><a href="recipes.html">Tarifler</a></li>
+                <li><a href="shop.html">Alışveriş Listesi</a></li>
+            </ul>
+
+            <a href="login.html" class="login-btn-only-icon"><img src="images/login.jpg" alt="Giriş" class="login-icon"></a>
+        </nav>
+    </header>
+    
+    <section class="lavita-hero">
+        <div class="hero-icerik">
+            <span class="ust-etiket">KİŞİSEL MUTFAK ASİSTANI</span>
+            <h1 class="buyuk-baslik">La'Vita</h1>
+            <p class="alt-aciklama">Kendi damak tadınıza, alerjenlerinize ve mutfağınızdaki malzemelere özel lezzetler
+                keşfedin.</p>
+        </div>
+    </section>
+
+    <main class="ana-kapsayici">
+        <div class="container">
+            <h2 class="bolum-baslik">Mutfak Profili ve Kısıtlarım</h2>
+            <form id="profilForm">
+                <div class="kart">
+                    <h3>Alerjenler</h3>
+                    <div class="secenek-grubu">
+                        <label><input type="checkbox" name="alerji" value="gluten"> Gluten</label>
+                        <label><input type="checkbox" name="alerji" value="laktoz"> Laktoz</label>
+                        <label><input type="checkbox" name="alerji" value="yumurta"> Yumurta</label>
+                        <label><input type="checkbox" name="alerji" value="kuruyemis"> Kuruyemiş</label>
+                    </div>
+                </div>
+
+                <div class="kart">
+                    <h3>Beslenme Tercihleri</h3>
+                    <div class="secenek-grubu">
+                        <label><input type="checkbox" name="diyet" value="yuksek-protein"> Yüksek Protein</label>
+                        <label><input type="checkbox" name="diyet" value="sekersiz"> Şekersiz</label>
+                        <label><input type="checkbox" name="diyet" value="vejetaryen"> Vejetaryen</label>
+                        <label><input type="checkbox" name="diyet" value="ketojenik"> Ketojenik</label>
+                    </div>
+                </div>
+
+                <div class="buton-merkez">
+                    <button type="submit" class="btn">Profili Kaydet</button>
+                    <p id="kayitMesaji" class="bilgi-mesaji"></p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <section class="alt-galeri">
+        <h2 class="bolum-baslik">La'Vita Mutfağından Seçkiler</h2>
+        <div class="galeri-grid">
+            
+            <div class="galeri-kutu">
+                <img src="images/yemek1.jpg" alt="Şefin Tavsiyesi">
+            </div>
+            <div class="galeri-kutu">
+                <img src="images/yemek2.jpg" alt="Gurme Lezzet">
+            </div>
+            <div class="galeri-kutu">
+                <img src="images/yemek3.jpg" alt="Altın Öğün">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>İYİ BESLENMEK HERKESİN HAKKI — LA'VİTA</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

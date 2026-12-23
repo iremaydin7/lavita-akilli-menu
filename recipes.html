@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La'Vita | Tarifler</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gravitas+One&display=block">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.jpg" alt="La'Vita Logo" class="logo-img">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Mutfak Profili</a></li>
+                <li><a href="menugen.html">Menü Oluştur</a></li>
+                <li><a href="pantry.html">Elimdekiler</a></li>
+                <li><a href="recipes.html" class="active">Tarifler</a></li>
+                <li><a href="shop.html">Alışveriş Listesi</a></li> 
+            </ul>
+            <a href="login.html" class="login-btn-only-icon"><img src="images/login.jpg" alt="Giriş" class="login-icon">
+            </a>   </nav>
+    </header>
+
+    <section class="lavita-hero">
+        <div class="hero-icerik">
+            <span class="ust-etiket">ÖZEL LEZZET REHBERİ</span>
+            <h1 class="buyuk-baslik">La'Vita</h1>
+            <p class="alt-aciklama">Öğünlere göre özenle seçilmiş tarifleri inceleyin, kişi sayısına göre porsiyonları
+                anında hesaplayın.</p>
+        </div>
+    </section>
+
+    <main class="ana-kapsayici">
+        <div class="container">
+            <h2 class="bolum-baslik">Tarifler ve Porsiyon Hesaplama</h2>
+
+            <div class="kategori-bar">
+                <button class="kategori-btn aktif" data-kategori="tumu">Tümü</button>
+                <button class="kategori-btn" data-kategori="kahvalti">Kahvaltı</button>
+                <button class="kategori-btn" data-kategori="ogle">Öğle</button>
+                <button class="kategori-btn" data-kategori="aksam">Akşam</button>
+            </div>
+
+            <div class="kart" style="text-align: center;">
+                <label for="porsiyonSec" style="font-family: 'Segoe UI', sans-serif; color: #422a22;"><strong>Kişi
+                        Sayısı Seçin:</strong></label>
+                <select id="porsiyonSec"
+                    style="padding: 8px 14px; margin-left: 8px; border-radius: 6px; border: 1px solid #d8c8a8; background-color: #ffffff; color: #422a22; font-family: 'Segoe UI', sans-serif; font-size: 0.95rem;">
+                    <option value="1">1 Kişilik</option>
+                    <option value="2">2 Kişilik</option>
+                    <option value="4">4 Kişilik</option>
+                </select>
+            </div>
+
+            <section id="tarifListesiAlani" style="margin-top: 1.5rem;"></section>
+        </div>
+    </main>
+
+
+    <section class="alt-galeri">
+        <h2 class="bolum-baslik">La'Vita Mutfağından Seçkiler</h2>
+        <div class="galeri-grid">
+            <div class="galeri-kutu">
+                <img src="images/yemek4.jpg" alt="Özel Lezzet 1">
+            </div>
+            <div class="galeri-kutu">
+                <img src="images/yemek2.jpg" alt="Özel Lezzet 2">
+            </div>
+            <div class="galeri-kutu">
+                <img src="images/yemek6.jpg" alt="Özel Lezzet 3">
+            </div>
+        </div>
+    </section>
+
+    <footer> <p>TARİF İÇİN BAŞKA SİTE ARAMA — LA'VİTA</p> </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+

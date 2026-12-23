@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FCF8E6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-card {
+            background-color: #FFEAB7;
+            padding: 40px 35px;
+            border-radius: 30px;
+            box-shadow: 0 8px 25px rgba(61, 40, 30, 0.12);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            border: 2px solid #FFEAB7;
+        }
+
+        .login-card h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #3d281e;
+            font-size: 26px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #3d281e;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 15px;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #FFEAB7;
+        }
+
+        .signin-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background-color: #f8dc9c;
+            color: #3d281e;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .signin-btn:hover {
+            background-color: #a58027;
+        }
+
+        .extra-links {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .extra-links a {
+            color: #3d281e;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .extra-links a:hover {
+            text-decoration: underline;
+            color: #f7c041;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <h2 id="formBaslik">Giriş Yap</h2>
+        <form id="authForm">
+            <div class="input-group">
+                <label for="email">E-posta</label>
+                <input type="email" id="email" name="email" placeholder="ornek@gmail.com" required>
+            </div>
+        
+            <div class="input-group">
+                <label for="password">Şifre</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
+            </div>
+        
+            <button type="submit" id="submitBtn" class="signin-btn">Giriş Yap</button>
+            <p id="authMesaj" style="margin-top:12px; font-size:14px; font-weight:600;"></p>
+        </form>
+        
+        <div class="extra-links">
+            <a href="#" id="modDegistirBtn">Hesabın yok mu? <strong>Kayıt Oluştur</strong></a>
+            <a href="index.html">← Ana Sayfaya Dön</a>
+        </div>
+        </div>
+
+        <script>
+            let kayitModu = false;
+            const form = document.getElementById("authForm");
+            const baslik = document.getElementById("formBaslik");
+            const submitBtn = document.getElementById("submitBtn");
+            const modBtn = document.getElementById("modDegistirBtn");
+            const mesajAlani = document.getElementById("authMesaj");
+
+            modBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                kayitModu = !kayitModu;
+                baslik.textContent = kayitModu ? "Kayıt Oluştur" : "Giriş Yap";
+                submitBtn.textContent = kayitModu ? "Kayıt Ol" : "Giriş Yap";
+                modBtn.innerHTML = kayitModu
+                    ? "Zaten hesabın var mı? <strong>Giriş Yap</strong>"
+                    : "Hesabın yok mu? <strong>Kayıt Oluştur</strong>";
+                mesajAlani.textContent = "";
+            });
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const email = document.getElementById("email").value.trim();
+                const sifre = document.getElementById("password").value;
+                const uc = kayitModu ? "/api/register" : "/api/login";
+
+                try {
+                    const yanit = await fetch(uc, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ email, sifre })
+                    });
+                    const veri = await yanit.json();
+
+                    if (!yanit.ok) {
+                        mesajAlani.style.color = "#b00020";
+                        mesajAlani.textContent = veri.hata || "İşlem başarısız.";
+                        return;
+                    }
+
+                    mesajAlani.style.color = "#2e7d32";
+                    mesajAlani.textContent = veri.mesaj;
+
+                    if (!kayitModu) {
+                        localStorage.setItem("aktifKullanici", veri.kullanici.email);
+                        setTimeout(() => {
+                            window.location.href = "index.html";
+                        }, 900);
+                    }
+                } catch (err) {
+                    mesajAlani.style.color = "#b00020";
+                    mesajAlani.textContent = "Sunucuya bağlanılamadı. Node.js sunucusunun çalıştığından emin olun.";
+                }
+            });
+        </script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+{
+    "name": "akilli-menu-asistani",
+    "version": "1.0.0",
+    "description": "La'Vita Akıllı Menü Asistanı - Web Tasarım ve Programlama Final Projesi",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "express": "^4.18.2",
+        "sqlite3": "^6.0.1"
+    }
+}
