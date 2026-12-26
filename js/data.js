@@ -16,8 +16,7 @@ const tarifler = [
             { ad: "yulaf ezmesi", miktar: 3, birim: "yemek kaşığı" }
         ],
         yapilis: "Tüm malzemeleri çırpıp yapışmaz tavada kısık ateşte arkalı önlü pişirin."
-    },
-    {
+    }, {
         id: 2,
         ad: "Chia ve Muzlu Yulaf Kasesi",
         gorsel: "images/tarif-2.png",
@@ -33,8 +32,7 @@ const tarifler = [
             { ad: "chia tohumu", miktar: 1, birim: "yemek kaşığı" }
         ],
         yapilis: "Yulafı su ile haşlayıp dilimlenmiş muz ve chia tohumu ile servis edin."
-    },
-    {
+    },{
         id: 3,
         ad: "Avokadolu Haşlanmış Yumurta Tabağı",
         gorsel: "images/tarif-3.png",
@@ -50,8 +48,7 @@ const tarifler = [
             { ad: "domates", miktar: 1, birim: "adet" }
         ],
         yapilis: "Yumurtaları 8 dakika haşlayıp avokado ve domates dilimleriyle tabağa alın."
-    },
-    {
+    },{
         id: 4,
         ad: "Zeytinli ve Domatesli Tost",
         gorsel: "images/tarif-4.png",
@@ -68,7 +65,6 @@ const tarifler = [
         ],
         yapilis: "Ekmek arasına peynir ve domates koyup tost makinesinde kızartın."
     },
-
     // --- öğle ---
     {
         id: 5,
@@ -86,9 +82,8 @@ const tarifler = [
             { ad: "zeytinyağı", miktar: 1, birim: "yemek kaşığı" }
         ],
         yapilis: "Tavuğu tavada pişirip doğranmış marul ve zeytinyağı ile karıştırın."
-    },
-    {
-        id: 6,
+    },{
+      id: 6,
         ad: "Kırmızı Mercimek Çorbası ve Salata",
         gorsel: "images/tarif-6.png",
         ogun: "ogle",
@@ -103,8 +98,7 @@ const tarifler = [
             { ad: "zeytinyağı", miktar: 1, birim: "yemek kaşığı" }
         ],
         yapilis: "Soğan ve mercimeği suyla haşlayıp blenderdan geçirin."
-    },
-    {
+    },{
         id: 7,
         ad: "Cevizli ve Peynirli Kinoa Salatası",
         gorsel: "images/tarif-7.png",
@@ -120,8 +114,7 @@ const tarifler = [
             { ad: "ceviz", miktar: 20, birim: "gr" }
         ],
         yapilis: "Haşlanmış kinoayı peynir ve ceviz ile harmanlayıp soğuk servis edin."
-    },
-    {
+    },{
         id: 8,
         ad: "Ton Balıklı Tam Buğday Makarna",
         gorsel: "images/tarif-8.png",
@@ -138,9 +131,8 @@ const tarifler = [
         ],
         yapilis: "Makarnayı haşlayıp süzün, ton balığı ve mısırla karıştırın."
     },
-
     // --- akşam ksımı  ---
-    {
+     {
         id: 9,
         ad: "Baharatlı Tavuk ve Kabak Sote",
         gorsel: "images/tarif-9.png",
@@ -156,8 +148,7 @@ const tarifler = [
             { ad: "zeytinyağı", miktar: 1, birim: "yemek kaşığı" }
         ],
         yapilis: "Küp doğranmış tavuk ve kabakları baharatlayıp tavada 15 dakika soteleyin."
-    },
-    {
+    },{
         id: 10,
         ad: "Zeytinyağlı Kabak ve Havuç Sote",
         gorsel: "images/tarif-10.png",
@@ -173,8 +164,7 @@ const tarifler = [
             { ad: "zeytinyağı", miktar: 2, birim: "yemek kaşığı" }
         ],
         yapilis: "Sebzeleri jülyen doğrayıp zeytinyağında yumuşayana kadar pişirin."
-    },
-    {
+    },{
         id: 11,
         ad: "Fırında Somon ve Brokoli",
         gorsel: "images/tarif-11.png",
@@ -190,8 +180,7 @@ const tarifler = [
             { ad: "zeytinyağı", miktar: 1, birim: "yemek kaşığı" }
         ],
         yapilis: "Somon ve brokoliyi yağlı kağıt üzerinde 190°C fırında 20 dakika pişirin."
-    },
-    {
+    },{
         id: 12,
         ad: "Yoğurtlu Sebzeli Bulgur Pilavı",
         gorsel: "images/tarif-12.png",

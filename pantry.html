@@ -21,10 +21,11 @@
                 <li><a href="index.html">Mutfak Profili</a></li>
                 <li><a href="menugen.html">Menü Oluştur</a></li>
                 <li><a href="pantry.html" class="active">Elimdekiler</a></li>
-                <li><a href="recipes.html">Tarifler</a></li>
                 <li><a href="shop.html">Alışveriş Listesi</a></li>
             </ul>
-                <a href="login.html" class="login-btn-only-icon"><img src="images/login.jpg" alt="Giriş" class="login-icon">
+                <a href="login.html" id="navGirisLink" class="login-btn">
+                    <img src="images/login.jpg" alt="Giriş" class="login-icon">
+                    <span id="navGirisYazi">Giriş Yap</span>
                 </a>
         </nav>
     </header>
@@ -41,6 +42,27 @@
     <main class="ana-kapsayici">
         <div class="container">
             <h2 class="bolum-baslik">Evdeki Malzemelerle Tarif Bul</h2>
+            
+            <div class="kategori-bar">
+                <button type="button" class="kategori-btn aktif" data-kategori="tumu">Tümü</button>
+                <button type="button" class="kategori-btn" data-kategori="kahvalti">Kahvaltı</button>
+                <button type="button" class="kategori-btn" data-kategori="ogle">Öğle</button>
+                <button type="button" class="kategori-btn" data-kategori="aksam">Akşam</button>
+            </div>
+            
+            
+            <div class="kart" style="text-align: center;">
+                <label for="porsiyonSec" style="font-family: 'Segoe UI', sans-serif; color: #422a22;">
+                    <strong>Kişi Sayısı Seçin:</strong>
+                </label>
+                <select id="porsiyonSec"
+                    style="padding: 8px 14px; margin-left: 8px; border-radius: 6px; border: 1px solid #d8c8a8; background-color: #ffffff; color: #422a22; font-family: 'Segoe UI', sans-serif; font-size: 0.95rem;">
+                    <option value="1">1 Kişilik</option>
+                    <option value="2">2 Kişilik</option>
+                    <option value="4">4 Kişilik</option>
+                </select>
+            </div>
+
             <div class="kart">
                 <h3>Evde Olan Malzemeleri Seçin</h3>
                 <div class="secenek-grubu">

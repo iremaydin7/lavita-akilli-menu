@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.static(path.join(__dirname)));
 
-// SQLite Veritabanı Bağlantısı ve Tablo Oluşturma
+
 const db = new sqlite3.Database(path.join(__dirname, "database.sqlite"), (err) => {
     if (err) {
         console.error("Veritabanı bağlantı hatası:", err.message);
@@ -32,7 +32,6 @@ const db = new sqlite3.Database(path.join(__dirname, "database.sqlite"), (err) =
     }
 });
 
-// 1. Kullanıcı Kayıt API'si
 app.post("/api/register", (req, res) => {
     try {
         const { email, sifre } = req.body;
@@ -58,7 +57,6 @@ app.post("/api/register", (req, res) => {
     }
 });
 
-// 2. Kullanıcı Giriş API'si
 app.post("/api/login", (req, res) => {
     try {
         const { email, sifre } = req.body;
@@ -84,7 +82,6 @@ app.post("/api/login", (req, res) => {
     }
 });
 
-// 3. Mutfak Profili Kaydetme API'si
 app.post("/api/profil", (req, res) => {
     try {
         const { alerjiler, diyet } = req.body;

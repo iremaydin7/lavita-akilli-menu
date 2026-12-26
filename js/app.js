@@ -5,22 +5,28 @@ function uygunTarifleriGetir(tarifListesi, profil) {
 
         if (profil.diyet.length > 0) {
             const diyetUygun = profil.diyet.every(d => tarif.diyet.includes(d));
-            if (!diyetUygun) return false; }
+            if (!diyetUygun) return false;
+        }
         return true;
     });
 }
 
 function rastgeleSec(liste) {
     if (liste.length === 0) return null;
-    return liste[Math.floor(Math.random() * liste.length)];
-}
+    return liste[Math.floor(Math.random() * liste.length)];}
 
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. SAYFA index.html
+    const navGirisYazi = document.getElementById("navGirisYazi");
+    if (navGirisYazi) {
+        const aktifKullanici = oturumGetir();
+        if (aktifKullanici) {
+            navGirisYazi.textContent = "Hesabım";
+        } else {navGirisYazi.textContent = "Giriş Yap";}}
+
+    //index.html
     const profilForm = document.getElementById("profilForm");
     if (profilForm) {
         const profil = profilGetir();
-
         document.querySelectorAll('input[name="alerji"]').forEach(cb => {
             cb.checked = profil.alerjiler.includes(cb.value);
         });
@@ -34,6 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const diyet = Array.from(document.querySelectorAll('input[name="diyet"]:checked')).map(c => c.value);
 
             profilKaydet({ alerjiler, diyet });
+
             try {
                 await fetch("/api/profil", {
                     method: "POST",
@@ -48,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 2. SAYFA  menugen.html
+    // menugen.html
     const haftalikBtn = document.getElementById("haftalikOlusturBtn");
     const menuAlani = document.getElementById("haftalikMenuAlani");
 
@@ -59,14 +66,33 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const ogunKutusu = (baslik, tarif) => `
-      <div class="kart" style="background-color:#ffffff;">
-        <strong style="color:#422a22;">${baslik}</strong>
-        ${tarif && tarif.gorsel ? `<img src="${tarif.gorsel}" alt="${tarif.ad}" class="menu-gorsel" onerror="this.style.display='none'">` : ""}
-        <p style="margin-top:6px; font-weight:600;">${tarif ? tarif.ad : "Uygun tarif yok"}</p>
-        <small style="color:#8c5828;">${tarif ? tarif.kalori + " kcal" : ""}</small>
-      </div>
-    `;
+        const ogunKutusu = (baslik, tarif) => {
+            if (!tarif) {
+                return `
+          <div class="kart" style="background-color:#ffffff;">
+            <strong style="color:#422a22;">${baslik}</strong>
+            <p style="margin-top:6px; font-weight:600;">Uygun tarif yok</p>
+          </div>
+        `;
+            }
+
+            return `
+        <div class="kart" style="background-color:#ffffff;">
+          <strong style="color:#422a22;">${baslik}</strong>
+          ${tarif.gorsel ? `<img src="${tarif.gorsel}" alt="${tarif.ad}" class="menu-gorsel" onerror="this.style.display='none'">` : ""}
+          <p style="margin-top:6px; font-weight:600;">${tarif.ad}</p>
+          <small style="color:#8c5828; display:block;">${tarif.kalori} kcal • ${tarif.sure} dk</small>
+          <button type="button" class="btn-tarif-ac">Tarifi Gör</button>
+          <div class="tarif-detay-kutu">
+            <strong>Malzemeler:</strong>
+            <ul>
+              ${tarif.malzemeler.map(m => `<li>${m.ad}: ${m.miktar} ${m.birim}</li>`).join("")}
+            </ul>
+            <p><strong>Yapılış:</strong> ${tarif.yapilis}</p>
+          </div>
+        </div>
+      `;
+        };
 
         menuAlani.innerHTML = plan.map(gun => `
       <div class="kart">
@@ -78,6 +104,14 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       </div>
     `).join("");
+
+        menuAlani.querySelectorAll(".btn-tarif-ac").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const detayKutu = btn.nextElementSibling;
+                const acikMi = detayKutu.classList.toggle("acik");
+                btn.textContent = acikMi ? "Tarifi Gizle" : "Tarifi Gör";
+            });
+        });
     }
 
     if (menuAlani) {
@@ -88,7 +122,6 @@ document.addEventListener("DOMContentLoaded", () => {
         haftalikBtn.addEventListener("click", () => {
             const profil = profilGetir();
             const uygunlar = uygunTarifleriGetir(tarifler, profil);
-
             const kahvaltilar = uygunlar.filter(t => t.ogun === "kahvalti");
             const ogleler = uygunlar.filter(t => t.ogun === "ogle");
             const aksamlar = uygunlar.filter(t => t.ogun === "aksam");
@@ -105,91 +138,85 @@ document.addEventListener("DOMContentLoaded", () => {
             haftalikPlanCiz(yeniPlan);
         });
     }
-    // 3. SAYFA Elimdekiler pantry.html
+
+    // pantry.html
     const tarifBulBtn = document.getElementById("tarifBulBtn");
     const pantrySonuc = document.getElementById("pantrySonucAlani");
-
-    if (tarifBulBtn && pantrySonuc) {
-        tarifBulBtn.addEventListener("click", () => {
-            const secilenler = Array.from(document.querySelectorAll('input[name="malzeme"]:checked')).map(c => c.value.toLowerCase());
-
-            if (secilenler.length === 0) {
-                pantrySonuc.innerHTML = "<p style='text-align:center; color:#5c4033;'>Lütfen en az bir malzeme seçin.</p>";
-                return;
-            }
-
-            const eslesenler = tarifler.filter(tarif =>
-                tarif.malzemeler.some(m => secilenler.some(s => m.ad.toLowerCase().includes(s)))
-            );
-
-            if (eslesenler.length === 0) {
-                pantrySonuc.innerHTML = "<p style='text-align:center; color:#5c4033;'>Seçilen malzemelerle eşleşen tarif bulunamadı.</p>";
-                return;
-            }
-
-            pantrySonuc.innerHTML = eslesenler.map(t => `
-        <div class="kart">
-          <h3>${t.ad}</h3>
-          <p><strong>Süre:</strong> ${t.sure} dk | <strong>Kalori:</strong> ${t.kalori} kcal</p>
-          <p><strong>Malzemeler:</strong> ${t.malzemeler.map(m => m.ad).join(", ")}</p>
-        </div>
-      `).join("");
-        });
-    }
-
-    // 4. SAYFA Tarifler ve Porsiyon Hesaplama recipes.html
     const porsiyonSec = document.getElementById("porsiyonSec");
-    const tarifListesiAlani = document.getElementById("tarifListesiAlani");
     const kategoriBtnler = document.querySelectorAll(".kategori-btn");
     let aktifKategori = "tumu";
+    let aramaYapildi = false;
 
-    function tarifleriCiz(kisiSayisi, kategori = "tumu") {
-        if (!tarifListesiAlani) return;
-        const suzulenler = kategori === "tumu"
-            ? tarifler
-            : tarifler.filter(t => t.ogun === kategori);
+    function pantrySonuclariCiz() {
+        if (!pantrySonuc) return;
 
-        tarifListesiAlani.className = "tarif-grid";
-        tarifListesiAlani.innerHTML = suzulenler.map(t => `
+        const secilenler = Array.from(document.querySelectorAll('input[name="malzeme"]:checked')).map(c => c.value.toLowerCase());
+        if (secilenler.length === 0) {
+            pantrySonuc.className = "";
+            pantrySonuc.innerHTML = "<p style='text-align:center; color:#5c4033;'>Lütfen en az bir malzeme seçin.</p>";
+            return;
+        }
+
+        const kisiSayisi = porsiyonSec ? Number(porsiyonSec.value) : 1;
+
+        const eslesenler = tarifler.filter(tarif => {
+            const kategoriUygun = aktifKategori === "tumu" || tarif.ogun === aktifKategori;
+            const malzemeUygun = tarif.malzemeler.some(m => secilenler.some(s => m.ad.toLowerCase().includes(s)));
+            return kategoriUygun && malzemeUygun;
+        });
+
+        if (eslesenler.length === 0) {
+            pantrySonuc.className = "";
+            pantrySonuc.innerHTML = "<p style='text-align:center; color:#5c4033;'>Seçilen malzemelere ve öğün filtresine uygun tarif bulunamadı.</p>";
+            return;
+        }
+
+        pantrySonuc.className = "tarif-grid";
+        pantrySonuc.innerHTML = eslesenler.map(t => `
       <div class="tarif-kart">
-        <img 
-          src="${t.gorsel || ''}" 
-          alt="${t.ad}" 
-          class="tarif-gorsel"
-          onerror="this.style.display='none'"
-        >
+        <img src="${t.gorsel || ''}" alt="${t.ad}" class="tarif-gorsel" onerror="this.style.display='none'">
         <div class="tarif-icerik">
           <div class="tarif-ust">
             <h3>${t.ad}</h3>
             <span class="rozet">${t.kalori} kcal • ${t.sure} dk</span>
           </div>
-          <p style="color: #4a3b32; margin-bottom: 0.6rem; font-size: 0.92rem;">${t.yapilis}</p>
-          <ul style="margin-left: 1.2rem; font-size: 0.9rem; font-family: 'Segoe UI', sans-serif;">
+          <p style="font-family: 'Segoe UI', sans-serif; font-size: 0.85rem; color: #8c5828; margin-bottom: 6px;">
+            <strong>${kisiSayisi} Kişilik Malzemeler:</strong>
+          </p>
+          <ul style="margin-left: 1.2rem; margin-bottom: 0.8rem; font-size: 0.9rem; font-family: 'Segoe UI', sans-serif;">
             ${t.malzemeler.map(m => `<li>${m.ad}: ${Number((m.miktar * kisiSayisi).toFixed(1))} ${m.birim}</li>`).join("")}
           </ul>
+          <p style="color: #4a3b32; font-size: 0.92rem; border-top: 1px solid #ece0d1; padding-top: 8px;">
+            <strong>Yapılış:</strong> ${t.yapilis}
+          </p>
         </div>
       </div>
     `).join("");
     }
 
-    if (tarifListesiAlani && porsiyonSec) {
-        tarifleriCiz(Number(porsiyonSec.value), aktifKategori);
-
-        porsiyonSec.addEventListener("change", () => {
-            tarifleriCiz(Number(porsiyonSec.value), aktifKategori);
+    if (tarifBulBtn && pantrySonuc) {
+        tarifBulBtn.addEventListener("click", () => {
+            aramaYapildi = true;
+            pantrySonuclariCiz();
         });
+
+        if (porsiyonSec) {
+            porsiyonSec.addEventListener("change", () => {
+                if (aramaYapildi) pantrySonuclariCiz();
+            });
+        }
 
         kategoriBtnler.forEach(btn => {
             btn.addEventListener("click", () => {
                 kategoriBtnler.forEach(b => b.classList.remove("aktif"));
                 btn.classList.add("aktif");
                 aktifKategori = btn.dataset.kategori;
-                tarifleriCiz(Number(porsiyonSec.value), aktifKategori);
+                if (aramaYapildi) pantrySonuclariCiz();
             });
         });
     }
 
-    // 5. SAYFA shop.html
+    // shop.html 
     const alisverisAlani = document.getElementById("alisverisListesiAlani");
     if (alisverisAlani) {
         const plan = planGetir();
@@ -211,13 +238,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const ul = document.createElement("ul");
         ul.className = "alisveris-liste";
-
         Object.entries(toplamlar).forEach(([malzeme, miktar]) => {
             const li = document.createElement("li");
             li.textContent = `${malzeme}: ${Number(miktar.toFixed(1))}`;
             li.addEventListener("click", () => li.classList.toggle("alindi"));
             ul.appendChild(li);
         });
-alisverisAlani.appendChild(ul);
+        alisverisAlani.appendChild(ul);
     }
+
 });

@@ -103,84 +103,138 @@
 </head>
 
 <body>
-
     <div class="login-card">
-        <h2 id="formBaslik">Giriş Yap</h2>
-        <form id="authForm">
-            <div class="input-group">
-                <label for="email">E-posta</label>
-                <input type="email" id="email" name="email" placeholder="ornek@gmail.com" required>
+
+        <div id="girisAlani">
+            <h2 id="formBaslik">Giriş Yap</h2>
+            <form id="authForm" autocomplete="off">
+                <div class="input-group">
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" name="email" placeholder="ornek@gmail.com" autocomplete="off"
+                        required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••"
+                        autocomplete="new-password" required>
+                </div>
+                <button type="submit" id="submitBtn" class="signin-btn">Giriş Yap</button>
+                <p id="authMesaj" style="margin-top:12px; font-size:14px; font-weight:600;"></p>
+            </form>
+            <div class="extra-links">
+                <a href="#" id="modDegistirBtn">Hesabın yok mu? <strong>Kayıt Oluştur</strong></a>
+                <a href="index.html">← Ana Sayfaya Dön</a>
             </div>
-        
-            <div class="input-group">
-                <label for="password">Şifre</label>
-                <input type="password" id="password" name="password" placeholder="••••••••" required>
-            </div>
-        
-            <button type="submit" id="submitBtn" class="signin-btn">Giriş Yap</button>
-            <p id="authMesaj" style="margin-top:12px; font-size:14px; font-weight:600;"></p>
-        </form>
-        
-        <div class="extra-links">
-            <a href="#" id="modDegistirBtn">Hesabın yok mu? <strong>Kayıt Oluştur</strong></a>
-            <a href="index.html">← Ana Sayfaya Dön</a>
-        </div>
         </div>
 
-        <script>
-            let kayitModu = false;
-            const form = document.getElementById("authForm");
-            const baslik = document.getElementById("formBaslik");
-            const submitBtn = document.getElementById("submitBtn");
-            const modBtn = document.getElementById("modDegistirBtn");
-            const mesajAlani = document.getElementById("authMesaj");
+        <div id="oturumAlani" style="display: none;">
+            <h2>Hesabım</h2>
+            <p style="color: #3d281e; font-size: 16px; margin-bottom: 6px;">
+                Hoş geldin, <strong id="aktifKullaniciAdi"></strong>
+            </p>
+            <p id="aktifKullaniciEmail" style="color: #5c4033; font-size: 13px; margin-bottom: 24px;"></p>
 
-            modBtn.addEventListener("click", (e) => {
-                e.preventDefault();
-                kayitModu = !kayitModu;
-                baslik.textContent = kayitModu ? "Kayıt Oluştur" : "Giriş Yap";
-                submitBtn.textContent = kayitModu ? "Kayıt Ol" : "Giriş Yap";
-                modBtn.innerHTML = kayitModu
-                    ? "Zaten hesabın var mı? <strong>Giriş Yap</strong>"
-                    : "Hesabın yok mu? <strong>Kayıt Oluştur</strong>";
+            <button type="button" id="cikisYapBtn" class="signin-btn"
+                style="background-color: #3d281e; color: #ffffff;">
+                Çıkış Yap
+            </button>
+
+            <div class="extra-links">
+                <a href="index.html">← Ana Sayfaya Dön</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script>
+        let kayitModu = false;
+
+        const girisAlani = document.getElementById("girisAlani");
+        const oturumAlani = document.getElementById("oturumAlani");
+        const aktifKullaniciAdi = document.getElementById("aktifKullaniciAdi");
+        const aktifKullaniciEmail = document.getElementById("aktifKullaniciEmail");
+        const cikisYapBtn = document.getElementById("cikisYapBtn");
+
+        const form = document.getElementById("authForm");
+        const baslik = document.getElementById("formBaslik");
+        const submitBtn = document.getElementById("submitBtn");
+        const modBtn = document.getElementById("modDegistirBtn");
+        const mesajAlani = document.getElementById("authMesaj");
+
+        function ekraniGuncelle() {
+            const aktifKullanici = oturumGetir();
+            if (aktifKullanici) {
+                girisAlani.style.display = "none";
+                oturumAlani.style.display = "block";
+                aktifKullaniciAdi.textContent = aktifKullanici.split("@")[0];
+                aktifKullaniciEmail.textContent = aktifKullanici;
+            } else {
+                oturumAlani.style.display = "none";
+                girisAlani.style.display = "block";
+                form.reset();
+                kayitModu = false;
+                baslik.textContent = "Giriş Yap";
+                submitBtn.textContent = "Giriş Yap";
+                modBtn.innerHTML = 'Hesabın yok mu? <strong>Kayıt Oluştur</strong>';
                 mesajAlani.textContent = "";
-            });
+            }
+        }
 
-            form.addEventListener("submit", async (e) => {
-                e.preventDefault();
-                const email = document.getElementById("email").value.trim();
-                const sifre = document.getElementById("password").value;
-                const uc = kayitModu ? "/api/register" : "/api/login";
+        ekraniGuncelle();
 
-                try {
-                    const yanit = await fetch(uc, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ email, sifre })
-                    });
-                    const veri = await yanit.json();
+        cikisYapBtn.addEventListener("click", () => {
+            oturumSil();
+            ekraniGuncelle();
+        });
 
-                    if (!yanit.ok) {
-                        mesajAlani.style.color = "#b00020";
-                        mesajAlani.textContent = veri.hata || "İşlem başarısız.";
-                        return;
-                    }
+        modBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            kayitModu = !kayitModu;
+            baslik.textContent = kayitModu ? "Kayıt Oluştur" : "Giriş Yap";
+            submitBtn.textContent = kayitModu ? "Kayıt Ol" : "Giriş Yap";
+            modBtn.innerHTML = kayitModu
+                ? 'Zaten hesabın var mı? <strong>Giriş Yap</strong>'
+                : 'Hesabın yok mu? <strong>Kayıt Oluştur</strong>';
+            mesajAlani.textContent = "";
+        });
 
-                    mesajAlani.style.color = "#2e7d32";
-                    mesajAlani.textContent = veri.mesaj;
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            const sifre = document.getElementById("password").value;
+            const uc = kayitModu ? "/api/register" : "/api/login";
 
-                    if (!kayitModu) {
-                        localStorage.setItem("aktifKullanici", veri.kullanici.email);
-                        setTimeout(() => {
-                            window.location.href = "index.html";
-                        }, 900);
-                    }
-                } catch (err) {
+            try {
+                const yanit = await fetch(uc, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, sifre })
+                });
+
+                const veri = await yanit.json();
+
+                if (!yanit.ok) {
                     mesajAlani.style.color = "#b00020";
-                    mesajAlani.textContent = "Sunucuya bağlanılamadı. Node.js sunucusunun çalıştığından emin olun.";
+                    mesajAlani.textContent = veri.hata || "İşlem başarısız.";
+                    return;
                 }
-            });
-        </script>
+
+                mesajAlani.style.color = "#2e7d32";
+                mesajAlani.textContent = veri.mesaj;
+
+                if (!kayitModu) {
+                    oturumKaydet(veri.kullanici.email);
+                    setTimeout(() => {
+                        window.location.href = "index.html";
+                    }, 900);
+                }
+            } catch (err) {
+                mesajAlani.style.color = "#b00020";
+                mesajAlani.textContent = "Sunucuya bağlanılamadı. Node.js sunucusunun çalıştığından emin olun.";
+            }
+        });
+    </script>
 </body>
 
 </html>
