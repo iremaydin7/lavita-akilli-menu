@@ -10,7 +10,6 @@
 - **`index.html` (Mutfak Profili):** Gluten, laktoz, yumurta, kuruyemiş alerjenleri ile yüksek protein, şekersiz, vejetaryen ve ketojenik diyet tercihlerini kaydeder (`localStorage` + SQLite `/api/profil`).
 - **`menugen.html` (Menü Oluştur):** Seçilen kısıtlara uymayan tarifleri sıfır toleransla eleyerek Pazartesi–Pazar arası Kahvaltı, Öğle ve Akşam menüsü üretir.
 - **`pantry.html` (Elimdekiler):** Evdeki mevcut malzemelere göre eşleşen tarifleri listeler; boş seçimde kullanıcıyı uyarır.
-- **`recipes.html` (Tarifler):** Öğün kategorilerine göre filtreleme ve 1, 2 veya 4 kişilik dinamik porsiyon/gramaj hesaplama sunar.
 - **`shop.html` (Alışveriş Listesi):** Haftalık menüdeki malzemeleri birim bazında toplar ve tıklanan ürünlerin üstünü çizerek takip sağlar.
 - **`login.html` (Giriş / Kayıt):** Node.js + SQLite tabanlı kullanıcı kayıt (`/api/register`) ve giriş (`/api/login`) işlemlerini yürütür.
 
