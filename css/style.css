@@ -1,5 +1,4 @@
-* 
-{
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -18,7 +17,7 @@ header {
 }
 
 .navbar {
-position: fixed;
+    position: fixed;
     top: 20px;
     left: 50%;
     transform: translateX(-50%);
@@ -31,10 +30,10 @@ position: fixed;
     border: none;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between; 
+    justify-content: space-between;
     align-items: center;
     gap: 15px;
-    border-radius: 50px; 
+    border-radius: 50px;
     box-shadow: 0 8px 20px rgba(61, 40, 30, 0.12);
 }
 
@@ -55,22 +54,22 @@ position: fixed;
 
 .login-btn {
     display: flex;
-        align-items: center;
-        gap: 8px;
-        background-color: #3d281e;
-        color: #ffffff;
-        padding: 8px 20px;
-        border-radius: 30px;
-        text-decoration: none;
-        font-weight: 600;
-        font-family: "Segoe UI", sans-serif;
-        font-size: 0.9rem;
+    align-items: center;
+    gap: 8px;
+    background-color: #3d281e;
+    color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 0.9rem;
 }
 
 .login-icon {
     width: 20px;
     height: 20px;
-    object-fit: contain; 
+    object-fit: contain;
     filter: brightness(0) invert(1);
 }
 
@@ -105,7 +104,7 @@ position: fixed;
     color: #faf5ee;
 }
 
- 
+
 .lavita-hero {
     text-align: center;
     padding: 130px 20px 30px 20px;
@@ -154,12 +153,15 @@ position: fixed;
     width: 100%;
 }
 
-h1,h2,h3 {
+h1,
+h2,
+h3 {
     color: #3d281e;
     font-weight: normal;
 }
 
-h1,h2 {
+h1,
+h2 {
     font-size: 1.9rem;
     margin-bottom: 18px;
     padding-bottom: 10px;
@@ -343,7 +345,7 @@ h1,h2 {
 
 .btn:hover {
     background-color: #a58027;
-    color:#3d281e
+    color: #3d281e
 }
 
 .bilgi-mesaji {
@@ -352,7 +354,6 @@ h1,h2 {
     font-family: "Segoe UI", sans-serif;
     font-weight: 600;
 }
-
 
 .alisveris-liste {
     list-style: none;
@@ -394,7 +395,6 @@ h1,h2 {
     border-radius: 12px;
     display: block;
 }
-
 
 footer {
     background-color: #3d281e;
@@ -496,4 +496,25 @@ footer {
     .galeri-grid {
         grid-template-columns: 1fr;
     }
+}
+
+.nav-links {
+    margin-bottom: 0;
+    padding-left: 0;
+}
+
+.btn.btn-fav {
+    padding: 4px 10px;
+    margin-top: 0;
+    font-size: 1rem;
+    line-height: 1.2;
+    z-index: 2;
+}
+.galeri-kutu img {
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.galeri-kutu img:hover {
+    transform: scale(1.03);
 }

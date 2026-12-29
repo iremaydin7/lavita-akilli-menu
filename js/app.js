@@ -1,3 +1,8 @@
+function favoriButonuHtml(tarifId) {
+    const favMi = favorileriGetir().includes(tarifId);
+    return `<button type="button" class="btn-fav btn btn-sm ${favMi ? "btn-warning" : "btn-outline-warning"} position-absolute top-0 end-0 m-2" data-id="${tarifId}" title="Favorilere Ekle">${favMi ? "★" : "☆"}</button>`;
+}
+
 function uygunTarifleriGetir(tarifListesi, profil) {
     return tarifListesi.filter(tarif => {
         const alerjenVar = tarif.alerjenler.some(a => profil.alerjiler.includes(a));
@@ -13,7 +18,8 @@ function uygunTarifleriGetir(tarifListesi, profil) {
 
 function rastgeleSec(liste) {
     if (liste.length === 0) return null;
-    return liste[Math.floor(Math.random() * liste.length)];}
+    return liste[Math.floor(Math.random() * liste.length)];
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     const navGirisYazi = document.getElementById("navGirisYazi");
@@ -21,7 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const aktifKullanici = oturumGetir();
         if (aktifKullanici) {
             navGirisYazi.textContent = "Hesabım";
-        } else {navGirisYazi.textContent = "Giriş Yap";}}
+        } else { navGirisYazi.textContent = "Giriş Yap"; }
+    }
 
     //index.html
     const profilForm = document.getElementById("profilForm");
@@ -77,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             return `
-        <div class="kart" style="background-color:#ffffff;">
+        <div class="kart position-relative" style="background-color:#ffffff;">${favoriButonuHtml(tarif.id)}
           <strong style="color:#422a22;">${baslik}</strong>
           ${tarif.gorsel ? `<img src="${tarif.gorsel}" alt="${tarif.ad}" class="menu-gorsel" onerror="this.style.display='none'">` : ""}
           <p style="margin-top:6px; font-weight:600;">${tarif.ad}</p>
@@ -173,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         pantrySonuc.className = "tarif-grid";
         pantrySonuc.innerHTML = eslesenler.map(t => `
-      <div class="tarif-kart">
+      <div class="tarif-kart position-relative">${favoriButonuHtml(t.id)}
         <img src="${t.gorsel || ''}" alt="${t.ad}" class="tarif-gorsel" onerror="this.style.display='none'">
         <div class="tarif-icerik">
           <div class="tarif-ust">
@@ -246,5 +253,59 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         alisverisAlani.appendChild(ul);
     }
+    document.addEventListener("click", (e) => {
+        if (e.target.classList.contains("btn-fav")) {
+            const id = Number(e.target.dataset.id);
+            const guncelFavlar = favoriDegistir(id);
+            const favMi = guncelFavlar.includes(id);
+            e.target.textContent = favMi ? "★" : "☆";
+            e.target.classList.toggle("btn-warning", favMi);
+            e.target.classList.toggle("btn-outline-warning", !favMi);
+        }
+    });
 
+    // tıklanınca Bootstrap ile tarif gösterme ekledim  esn son
+    const galeriResimleri = document.querySelectorAll(".galeri-kutu img");
+    if (galeriResimleri.length > 0 && typeof bootstrap !== "undefined") {
+        const seckiEslesme = {
+            "yemek1.jpg": tarifler[4],
+            "yemek2.jpg": tarifler[10],
+            "yemek3.jpg": tarifler[2],
+            "yemek4.jpg": tarifler[6],
+            "yemek5.jpg": tarifler[8],
+            "yemek6.jpg": tarifler[11]
+        };
+
+        const modalHtml = `
+      <div class="modal fade" id="seckiTarifModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content" style="background-color:#fdfbf7; color:#3d281e; border-radius:16px;">
+            <div class="modal-header border-0">
+              <h5 class="modal-title fw-bold" id="seckiModalBaslik"></h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <div class="modal-body pt-0" id="seckiModalIcerik"></div>
+          </div>
+        </div>
+      </div>
+    `;
+        document.body.insertAdjacentHTML("beforeend", modalHtml);
+        const seckiModal = new bootstrap.Modal(document.getElementById("seckiTarifModal"));
+
+        galeriResimleri.forEach(img => {
+            img.addEventListener("click", () => {
+                const dosyaAdi = img.getAttribute("src").split("/").pop();
+                const tarif = seckiEslesme[dosyaAdi] || tarifler[0];
+                document.getElementById("seckiModalBaslik").textContent = tarif.ad;
+                document.getElementById("seckiModalIcerik").innerHTML = `
+          <img src="${img.src}" alt="${tarif.ad}" class="w-100 rounded-3 mb-3" style="height:200px; object-fit:cover;">
+          <p class="small mb-2" style="color:#8c5828; font-weight:600;">${tarif.kalori} kcal • ${tarif.sure} dk</p>
+          <strong>Malzemeler:</strong>
+          <ul class="mt-1 mb-2">${tarif.malzemeler.map(m => `<li>${m.ad}: ${m.miktar} ${m.birim}</li>`).join("")}</ul>
+          <p class="mb-0"><strong>Yapılış:</strong> ${tarif.yapilis}</p>
+        `;
+                seckiModal.show();
+            });
+        });
+    }
 });

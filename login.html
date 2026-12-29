@@ -5,7 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giriş Yap</title>
-    <style>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+   
+   <style>
         body {
             margin: 0;
             padding: 0;
@@ -134,6 +138,11 @@
             </p>
             <p id="aktifKullaniciEmail" style="color: #5c4033; font-size: 13px; margin-bottom: 24px;"></p>
 
+            <div class="text-start mb-3">
+                <h6 class="fw-bold mb-2" style="color: #3d281e;">Favori Yemeklerim</h6>
+                <ul id="favoriListesi" class="list-group list-group-flush rounded-3"></ul>
+            </div>
+
             <button type="button" id="cikisYapBtn" class="signin-btn"
                 style="background-color: #3d281e; color: #ffffff;">
                 Çıkış Yap
@@ -145,7 +154,7 @@
         </div>
 
     </div>
-
+    <script src="js/data.js"></script>
     <script src="js/storage.js"></script>
     <script>
         let kayitModu = false;
@@ -165,6 +174,19 @@
         function ekraniGuncelle() {
             const aktifKullanici = oturumGetir();
             if (aktifKullanici) {
+                
+                const favListeAlani = document.getElementById("favoriListesi");
+                const favIdler = favorileriGetir();
+                favListeAlani.innerHTML = favIdler.length === 0
+                    ? '<li class="list-group-item small text-muted">Henüz favori yemek eklemediniz.</li>'
+                    : tarifler.filter(t => favIdler.includes(t.id)).map(t => `
+      <li class="list-group-item d-flex justify-content-between align-items-center small">
+        <span>★ ${t.ad}</span>
+        <span class="badge bg-warning text-dark">${t.kalori} kcal</span>
+      </li>
+      `).join("");
+                
+                
                 girisAlani.style.display = "none";
                 oturumAlani.style.display = "block";
                 aktifKullaniciAdi.textContent = aktifKullanici.split("@")[0];
