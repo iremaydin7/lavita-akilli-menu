@@ -383,9 +383,17 @@ h2 {
 }
 
 .galeri-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
     gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+}
+
+.galeri-kutu {
+    min-width: calc(33.333% - 14px);
+    flex-shrink: 0;
+    position: relative;
 }
 
 .galeri-kutu img {
@@ -493,9 +501,9 @@ footer {
         font-size: 4rem;
     }
 
-    .galeri-grid {
-        grid-template-columns: 1fr;
-    }
+     .galeri-kutu {
+             min-width: 85%;
+         }
 }
 
 .nav-links {
