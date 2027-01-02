@@ -1,0 +1,99 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #FCF8E6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-card {
+    background-color: #FFEAB7;
+    padding: 40px 35px;
+    border-radius: 30px;
+    box-shadow: 0 8px 25px rgba(61, 40, 30, 0.12);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    border: 2px solid #FFEAB7;
+}
+
+.login-card h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #3d281e;
+    font-size: 26px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #3d281e;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 15px;
+    box-sizing: border-box;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #FFEAB7;
+}
+
+.signin-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #f8dc9c;
+    color: #3d281e;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.signin-btn:hover {
+    background-color: #a58027;
+}
+
+.extra-links {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.extra-links a {
+    color: #3d281e;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.extra-links a:hover {
+    text-decoration: underline;
+    color: #f7c041;
+}
+
+#authMesaj { margin-top: 12px; font-size: 14px; font-weight: 600; }
+#oturumAlani { display: none; }
+#oturumAlani p { color: #3d281e; margin-bottom: 6px; }
+#aktifKullaniciEmail { font-size: 13px; overflow-wrap: anywhere; }
+#cikisYapBtn { background-color: #3d281e; color: white; }
