@@ -3,7 +3,6 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-// Sayfayı açmadan tarayıcıdaki menü işlevlerini çalıştır.
 const sayfa = vm.createContext({ document: { addEventListener() {} } });
 for (const dosya of ["js/data.js", "js/app.js"]) {
     vm.runInContext(fs.readFileSync(dosya, "utf8"), sayfa);
